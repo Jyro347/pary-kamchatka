@@ -1,0 +1,25 @@
+export type Group = { id: string; name: string };
+export type AdminUser = { id: string; login: string; groupId: string; createdAt: number };
+export type Preferences = { beforeLesson: boolean; lessonStart: boolean; scheduleChanges: boolean; cancellations: boolean };
+export type Profile = { id: string; login: string; role: 'student' | 'admin'; groupId: string; createdAt: number; loginChangeRequired: boolean };
+export type AttendanceMark = 'present' | 'absent' | 'cancelled';
+export type Lesson = { id: string; groupId: string; startsAt: number; endsAt: number; subject: string; teacher: string; room: string | null; lessonType: string | null; status: 'scheduled' | 'cancelled'; deliveryMode: 'onsite' | 'remote'; updatedAt: number; slot?: number; attendance?: AttendanceMark | null; note?: string; changes?: Change[] };
+export type Change = { id: string; lessonId: string; groupId: string; kind: string; before: Partial<Lesson> | null; after: Partial<Lesson>; publishedAt: number; subject: string };
+export type ScheduleSource = { mode: 'pdf' | 'carryover'; sourceWeekStart: string; fileName: string | null; weekType: 'upper' | 'lower' | null };
+export type PublicationSummary = { id: string; changes: Change[] };
+export type Schedule = { group: Group; weekStart: string; published: boolean; version: number; lessons: Lesson[]; unread: number; serverNow: number; source?: ScheduleSource; withdrawnWeeks?: string[]; manual?: boolean; publicationSummary?: PublicationSummary };
+export type ScheduleOverview = { groupId:string; serverNow:number; horizonPublished:boolean; publication:{weekStart:string;publishedAt:number}|null; lessons:Lesson[] };
+export type AdminLessonInput = { id?: string; startsAt: number; endsAt: number; subject: string; teacher: string; room: string | null; lessonType: string | null; status: 'scheduled' | 'cancelled'; deliveryMode: 'onsite' | 'remote' };
+export type AdminSchedule = { group: Group; weekStart: string; published: boolean; version: number; lessons: Lesson[]; source?: ScheduleSource; manual: boolean; bellTimes?: import('./college-schedule').BellSchedule };
+export type Bootstrap = { user: Profile | null; groups: Group[]; preferences: Preferences | null };
+export type AttendanceReport = { month: string; present: number; absent: number; percent: number | null; lessons: Lesson[] };
+export type PdfSourceCell = {
+  page: number;
+  bounds: { x0: number; x1: number; y0: number; y1: number };
+  lines: string[];
+  dayIndex: number;
+  slot: number;
+  weekType: 'both' | 'upper' | 'lower';
+};
+export type DraftItem = { id: string; lessonId: string; groupId: string; kind: string; before: Lesson | null; after: Lesson; requiresReview: boolean; confirmed: boolean; reviewReason?: string; pdfCell?: PdfSourceCell };
+export type ImportDraft = { id: string; weekStart: string; state: 'review' | 'published' | 'cancelled'; items: DraftItem[]; baseVersions: Record<string, number>; summary: { groups: number; lessons: number; changes: number; review: number }; createdAt: number; source?: { fileName: string; effectiveFrom: string | null; weekType: 'upper' | 'lower'; pages: number; warnings: string[] } };

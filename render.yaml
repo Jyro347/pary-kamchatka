@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: pary-fastapi-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: https://pary-kamchatka.vercel.app
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: INTERNAL_EVENT_SECRET
+        sync: false
+      - key: REALTIME_TOKEN_SECRET
+        sync: false

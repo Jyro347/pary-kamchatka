@@ -1,0 +1,290 @@
+/* The live profile and attendance pages share the desktop shell's spacing.
+   Keep every override above the same breakpoint as the desktop navigation. */
+@media (min-width: 1024px) {
+  .dc-shell .student-content section:has(> .profile-card) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .dc-shell .student-content .profile-card {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    gap: 20px;
+    min-height: 132px;
+    padding: 26px 28px;
+    border-color: #362b43;
+    border-radius: 22px;
+    background: linear-gradient(110deg, #211a2a, #17131e 75%);
+  }
+
+  .dc-shell .student-content .profile-avatar {
+    width: 66px;
+    height: 66px;
+    border-radius: 21px;
+    font-size: 23px;
+  }
+
+  .dc-shell .student-content .profile-card .eyebrow {
+    color: #92829f;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .dc-shell .student-content .profile-card h2 {
+    margin: 8px 0;
+    font-size: 23px;
+  }
+
+  .dc-shell .student-content .profile-card .muted { font-size: 12px; }
+  .dc-shell .student-content .profile-card > .icon-button {
+    width: 46px;
+    height: 46px;
+    background: #30263d;
+    color: #c4b1df;
+    border-radius: 14px;
+  }
+
+  .dc-shell .student-content .profile-section {
+    min-width: 0;
+    margin: 0;
+    padding: 24px;
+    border: 1px solid #362b43;
+    border-radius: 22px;
+    background: #17131e;
+  }
+
+  .dc-shell .student-content .profile-section:has(> .group-form) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .dc-shell .student-content .profile-section:has(> .settings-list) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .dc-shell .student-content .account-settings {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+
+  .dc-shell .student-content .profile-section .section-caption {
+    margin: 0 0 18px;
+  }
+
+  .dc-shell .student-content .profile-section .section-caption h2 {
+    font-size: 17px;
+    font-weight: 650;
+    color: #e1d8ec;
+  }
+
+  .dc-shell .student-content .profile-section .helper {
+    margin-top: 14px;
+    color: #94849f;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .dc-shell .student-content .group-form { align-items: stretch; gap: 12px; }
+  .dc-shell .student-content .group-form > .secondary {
+    min-height: 60px;
+    padding: 12px 18px;
+    border-color: #51405f;
+    border-radius: 15px;
+    color: #d1b8f0;
+    background: #2b2136;
+    font-size: 12px;
+  }
+
+  .dc-shell .student-content .group-form > .secondary:disabled { opacity: .55; }
+  .dc-shell .student-content .group-form .group-picker-trigger {
+    min-height: 60px;
+    border-color: #42324f;
+    background: #211a2a;
+  }
+
+  .dc-shell .student-content .profile-section .info-box {
+    padding: 14px 16px;
+    border-color: #403149;
+    border-radius: 15px;
+    background: #261c30;
+    color: #b7a3c9;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .dc-shell .student-content .settings-list {
+    margin-top: 16px;
+    border-color: #362b43;
+    border-radius: 16px;
+    background: #19151f;
+  }
+
+  .dc-shell .student-content .setting-row { gap: 13px; padding: 17px 16px; }
+  .dc-shell .student-content .setting-row + .setting-row { border-color: #33283f; }
+  .dc-shell .student-content .setting-row h3 { color: #d2c5df; font-size: 12px; }
+  .dc-shell .student-content .setting-row p { color: #8f7e9e; font-size: 10px; }
+  .dc-shell .student-content .setting-icon { color: #a38ab9; }
+  .dc-shell .student-content .account-settings-list {
+    border-color: #362b43;
+    border-radius: 16px;
+    background: #19151f;
+  }
+
+  .dc-shell .student-content .account-setting + .account-setting { border-color: #33283f; }
+  .dc-shell .student-content .account-setting-trigger { padding: 20px 16px; }
+  .dc-shell .student-content .account-setting-trigger:hover { background: #251c2f; }
+  .dc-shell .student-content .account-setting-heading strong { color: #d2c5df; }
+  .dc-shell .student-content .account-setting-heading small { color: #8f7e9e; }
+  .dc-shell .student-content .account-setting-form { padding: 0 16px 7px; }
+
+  .dc-shell .student-content section:has(> .profile-card) > :is(.success-text, .error-state, .pwa-install-support, .pwa-install-confirmed, .logout-button, .profile-footer, .admin-link) {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .dc-shell .student-content section:has(> .profile-card) > .success-text:empty { display: none; }
+  .dc-shell .student-content .pwa-install-support { max-width: 620px; }
+  .dc-shell .student-content .pwa-install-support .pwa-install { margin-top: 0; }
+  .dc-shell .student-content .admin-link {
+    max-width: 620px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    font-size: 13px;
+  }
+
+  .dc-shell .student-content .logout-button {
+    max-width: 270px;
+    min-height: 48px;
+    justify-self: start;
+  }
+
+  .dc-shell .student-content .profile-footer {
+    padding-top: 4px;
+    text-align: left;
+    font-size: 12px;
+  }
+
+  .dc-shell .student-content section:has(> .month-toolbar) { min-width: 0; }
+  .dc-shell .student-content section:has(> .month-toolbar) > .screen-intro {
+    margin: 0;
+    color: #94859f;
+    font-size: 12px;
+  }
+
+  .dc-shell .student-content .month-toolbar {
+    max-width: 400px;
+    justify-content: flex-start;
+    gap: 20px;
+    margin: 22px 0 24px;
+  }
+
+  .dc-shell .student-content .month-toolbar h2 {
+    flex: 1;
+    color: #d5c7e2;
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .dc-shell .student-content .month-toolbar .icon-button {
+    width: 40px;
+    height: 40px;
+    border-color: #3b3047;
+    background: #201927;
+    color: #b4a0c6;
+    border-radius: 12px;
+  }
+
+  .dc-shell .student-content .attendance-overview {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: center;
+    gap: 30px;
+    min-height: 216px;
+    padding: 28px;
+    border-color: #362b43;
+    border-radius: 22px;
+    background: #17131e;
+  }
+
+  .dc-shell .student-content .attendance-ring { margin: 0 auto; }
+  .dc-shell .student-content .attendance-ring > div {
+    border-color: #17131e;
+    background: #17131e;
+  }
+
+  .dc-shell .student-content .attendance-ring span { color: #9582a5; }
+  .dc-shell .student-content .attendance-numbers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+  }
+
+  .dc-shell .student-content .attendance-numbers > div {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 4px;
+    padding: 23px;
+    border: 1px solid #3a2d46;
+    border-radius: 18px;
+    background: #211928;
+  }
+
+  .dc-shell .student-content .attendance-numbers .stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+
+  .dc-shell .student-content .attendance-numbers strong {
+    font-family: "Unbounded Variable", sans-serif;
+    font-size: 30px;
+    font-weight: 650;
+    line-height: 1.2;
+    color: #d3bcee;
+  }
+
+  .dc-shell .student-content .attendance-numbers small { color: #9c87ad; font-size: 11px; }
+  .dc-shell .student-content section:has(> .month-toolbar) .section-caption { margin: 28px 0 18px; }
+  .dc-shell .student-content section:has(> .month-toolbar) .section-caption h2 { font-size: 17px; }
+  .dc-shell .student-content .marked-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .dc-shell .student-content .marked-list article {
+    padding: 20px;
+    gap: 14px;
+    border-color: #362b43;
+    border-radius: 18px;
+    background: #17131e;
+  }
+
+  .dc-shell .student-content .marked-list h3 { color: #d4c7df; font-size: 13px; line-height: 1.5; }
+  .dc-shell .student-content .marked-list p { color: #8b7b99; font-size: 11px; margin-top: 7px; }
+  .dc-shell .student-content .marked-list article > small { flex-shrink: 0; color: #ad95c2; font-size: 11px; }
+  .dc-shell .student-content .attendance-disclaimer {
+    max-width: 760px;
+    margin: 24px 0 0;
+    padding: 0;
+    color: #8d7e9d;
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .dc-shell .student-content .profile-section { padding: 20px; }
+  .dc-shell .student-content .group-form { flex-wrap: wrap; }
+  .dc-shell .student-content .group-form .group-picker { flex-basis: 100%; }
+  .dc-shell .student-content .group-form > .secondary { min-height: 42px; }
+  .dc-shell .student-content .attendance-overview { gap: 20px; padding: 24px; }
+  .dc-shell .student-content .attendance-numbers > div { padding: 18px; column-gap: 10px; }
+  .dc-shell .student-content .marked-list article { padding: 16px; }
+}

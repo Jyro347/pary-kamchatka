@@ -1,0 +1,114 @@
+html[data-color-mode='light'] {
+  color-scheme: light;
+  --canvas: #f4f5f8;
+  --surface: #fff;
+  --elevated: #f9f9fc;
+  --ink: #202237;
+  --secondary-ink: #4c5066;
+  --muted-ink: #575c73;
+  --line: #d8dbe6;
+  --accent-ink: #523488;
+  --accent-fill: #ece4fb;
+  --accent-hover: #dfd2f5;
+  --shadow: 0 4px 18px #3434550d;
+  --reflection: inset 0 1px 0 #ffffffdc;
+  --overlay: #1d1d3655;
+  --success: #205d40;
+  --warning: #754600;
+  --danger: #922d40;
+  --info: #275584;
+  --bg: var(--canvas);
+  --card: var(--surface);
+  --muted: var(--muted-ink);
+  --border: var(--line);
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+html[data-color-mode='light'][data-visual-style='glass'] {
+  --canvas: #ececfb;
+  --elevated: #f6f3ff;
+  --line: #cbc7e6;
+  --glass-background: linear-gradient(145deg, #ffffffee, #f4eeffb8 74%, #e9efffe0);
+  --glass-border: #c9c6e4;
+  --glass-reflection: inset 0 1px 1px #fff;
+  --shadow: 0 8px 24px #5e54811c;
+  --surface: var(--glass-background);
+  --reflection: var(--glass-reflection);
+}
+
+html[data-color-mode='light'] body {
+  background: var(--canvas);
+  color: var(--ink);
+  --text: var(--ink);
+}
+
+html[data-color-mode='light'][data-visual-style='glass'] body {
+  background: radial-gradient(ellipse at 90% 0%, #decff8, transparent 46%),
+              radial-gradient(ellipse at 4% 90%, #dbe9fb, transparent 52%), var(--canvas);
+}
+
+html[data-color-mode='light'] :is(.student-shell,.admin-shell,.welcome-shell,.desktop-main-frame,.desktop-stage,.app-loading) {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+html[data-color-mode='light'] :is(
+  .day-button,.dc-day,.lesson-card,.dc-lesson,.dc-week-card,.week-summary,.bottom-nav,.desktop-rail,.dc-toolbar,
+  .profile-card,.profile-section,.settings-list,.marked-list > *, .attendance-overview,.attendance-calendar,
+  .dialog-panel,.sheet-panel,.form-stack,.login-ticket,.empty,.cat-panel,.update-announcement,.schedule-week-notice,
+  .admin-groups article,.admin-week-toolbar,.admin-notice,.upload-zone,.draft-summary > div,.draft-lessons article,
+  .appearance-option,.cat-care,.notification-item,.backup-panel,.manual-schedule-editor,.teacher-directory-panel
+) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--glass-border, var(--line));
+  box-shadow: var(--reflection), var(--shadow);
+}
+
+html[data-color-mode='light'] :is(h1,h2,h3,h4, strong,.day-button b,.dc-day b,.lesson-time span,.dc-lesson-time,.nav-active) { color: var(--ink); }
+html[data-color-mode='light'] :is(p,small,.eyebrow,.week-caption,.day-button span,.lesson-teacher,.lesson-bottom,.lesson-type,.schedule-footnote,.appearance-settings legend,.bottom-nav button,.dc-lesson-meta) { color: var(--muted-ink); }
+html[data-color-mode='light'] :is(.secondary,.icon-button,.header-icon,.today-button,.dc-button,input,textarea,select,.empty-icon,.attendance-buttons button) {
+  background: var(--elevated);
+  border-color: var(--line);
+  color: var(--secondary-ink);
+}
+html[data-color-mode='light'] :is(.primary,.brand-mark,.appearance-option[aria-pressed='true'],.day-button[aria-pressed='true'],.dc-day[aria-pressed='true'],.bottom-nav .nav-active,.dc-view-switch .is-active) {
+  background: var(--accent-fill);
+  border-color: #9883be;
+  color: var(--accent-ink);
+}
+html[data-color-mode='light'] :is(.primary,.appearance-option):hover { background: var(--accent-hover); }
+html[data-color-mode='light'] .week-controls .icon-button { background: transparent; }
+html[data-color-mode='light'] .week-controls .icon-button::before { background: var(--elevated); border-color: var(--line); }
+html[data-color-mode='light'] :is(.badge,.week-summary-count,.day-count) { background: var(--accent-fill); color: var(--accent-ink); }
+html[data-color-mode='light'] .badge-live { background: #e2f3e8; color: var(--success); }
+html[data-color-mode='light'] :is(.badge-changed,.offline-banner,.week-summary-count) { background: #fff0d3; color: var(--warning); }
+html[data-color-mode='light'] :is(.badge-cancelled,.form-error) { background: #fde7eb; color: var(--danger); }
+html[data-color-mode='light'] .badge-remote { background: #e4effb; color: var(--info); }
+html[data-color-mode='light'] :is(.lesson-type,.room-tag,.notification-context,.schedule-refresh-status) {
+  background: var(--elevated);
+  border-color: var(--line);
+  color: var(--secondary-ink);
+}
+html[data-color-mode='light'] :is(.dialog-panel,.sheet-panel,.update-announcement) { background: var(--elevated); }
+html[data-color-mode='light'] :is(.update-announcement-close,.update-announcement-later,.update-announcement-caption > b) { color: var(--accent-ink); }
+html[data-color-mode='light'] :is(.lesson-cancelled h3,.lesson-cancelled .lesson-time > span) { color: var(--muted-ink); }
+html[data-color-mode='light'] .lesson-current { border-color: #67947b; }
+html[data-color-mode='light'] :is(.dialog-backdrop,.sheet-backdrop) { background: var(--overlay); }
+html[data-color-mode='light'] :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+html[data-color-mode='light'] :is(input, textarea)::placeholder { color: var(--muted-ink); }
+
+.appearance-swatch[data-preview-mode='light'],
+html[data-color-mode='light'] .appearance-swatch:not([data-preview-mode='dark']) { background: #f6f6fa; }
+.appearance-swatch[data-design='glass'][data-preview-mode='light'],
+html[data-color-mode='light'] .appearance-swatch[data-design='glass']:not([data-preview-mode='dark']) {
+  background: linear-gradient(130deg, #fff, #ded4f9 60%, #e3efff);
+}
+@media (prefers-color-scheme: dark) {
+  .appearance-swatch[data-preview-mode='system'] { box-shadow: inset 0 0 0 1px #8b7ba9; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .appearance-option { transition: background-color 160ms, border-color 160ms, box-shadow 160ms; }
+}

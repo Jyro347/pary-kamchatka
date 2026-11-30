@@ -1,0 +1,76 @@
+.attendance-buttons .attendance-choice {
+  --mark-fill: #302640;
+  --mark-border: #796292;
+  --mark-color: #dbcaff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: background-color 340ms ease, border-color 340ms ease,
+    color 340ms ease, box-shadow 340ms ease,
+    transform 320ms cubic-bezier(.22,.8,.3,1), opacity 260ms ease;
+}
+.attendance-choice.selected-absent {
+  --mark-fill: #35242e;
+  --mark-border: #966077;
+  --mark-color: #f0bccd;
+}
+.attendance-choice.attendance-cancelled {
+  grid-column: 1 / -1;
+  --mark-fill: #292438;
+  --mark-border: #6b5a87;
+  --mark-color: #d0c1ee;
+}
+.attendance-buttons .attendance-choice::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, #c7b3ff26, transparent 75%);
+  opacity: 0;
+  transform: scale(.65);
+  transition: opacity 340ms ease, transform 440ms cubic-bezier(.22,.8,.3,1);
+}
+.attendance-buttons .attendance-choice[aria-pressed='true'] {
+  background: var(--mark-fill);
+  border-color: var(--mark-border);
+  color: var(--mark-color);
+  box-shadow: 0 0 20px #b9a4ff0d, inset 0 1px 0 #ffffff08;
+}
+.attendance-choice[aria-pressed='true']::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.attendance-choice[aria-pressed='true'] svg {
+  animation: attendance-confirm 420ms cubic-bezier(.22,.8,.3,1);
+}
+.attendance-buttons .attendance-choice:active:not(:disabled) {
+  transform: scale(.965);
+}
+.attendance-buttons .attendance-choice:disabled {
+  opacity: 1;
+}
+.attendance-buttons .attendance-choice[data-unavailable='true'] {
+  opacity: .45;
+}
+.attendance-clear {
+  min-height: 44px;
+}
+.attendance-clear .text-button {
+  transition: opacity 220ms ease;
+}
+.attendance-clear[data-visible='false'] .text-button {
+  visibility: hidden;
+  opacity: 0;
+}
+@keyframes attendance-confirm {
+  0% { transform: scale(.85); }
+  45% { transform: scale(1.18) rotate(-8deg); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .attendance-buttons .attendance-choice,
+  .attendance-buttons .attendance-choice::before,
+  .attendance-clear .text-button { transition: none; }
+  .attendance-choice[aria-pressed='true'] svg { animation: none; }
+}

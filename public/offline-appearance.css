@@ -1,0 +1,5 @@
+html[data-color-mode='light'] { color-scheme: light; background: #f4f5f8; }
+html[data-color-mode='light'] body { background: #f4f5f8; color: #202237; }
+html[data-color-mode='light'][data-visual-style='glass'] body { background: linear-gradient(135deg,#f2e9ff,#e9f1ff); }
+html[data-color-mode='light'] :is(.notice,.empty,.lesson,.day,.retry,.offline,article) { background: #fff; border-color: #d8dbe6; color: #202237; }
+html[data-color-mode='light'] :is(p,small,.eyebrow,.footnote,.lesson-meta,.date) { color: #51566b; }

@@ -1,0 +1,73 @@
+.account-settings-list {
+  overflow: hidden;
+  border: 1px solid #303039;
+  border-radius: 17px;
+  background: #15161b;
+}
+.account-setting + .account-setting { border-top: 1px solid #2b2c33; }
+.account-setting-trigger {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 17px 15px;
+  transition: background-color 280ms ease;
+}
+.account-setting-trigger:hover { background: #1b1923; }
+.account-setting-trigger:disabled { opacity: 1; cursor: wait; }
+.account-setting-trigger .setting-icon { flex-shrink: 0; }
+.account-setting-heading { flex: 1; min-width: 0; }
+.account-setting-heading strong { display: block; font-size: 13px; font-weight: 600; }
+.account-setting-heading small { display: block; color: var(--muted); font-size: 11px; line-height: 1.65; margin-top: 3px; }
+.account-setting-chevron { flex-shrink: 0; color: #9890aa; transition: transform 380ms var(--motion-ease); }
+.account-setting[data-open='true'] .account-setting-chevron { transform: rotate(180deg); }
+.account-setting-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 420ms var(--motion-ease), opacity 300ms ease, visibility 0s 420ms;
+}
+.account-setting[data-open='true'] .account-setting-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 420ms var(--motion-ease), opacity 300ms ease, visibility 0s;
+}
+.account-setting-inner { overflow: hidden; min-height: 0; }
+.account-setting-form { padding: 0 15px 5px; }
+.account-setting-form fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 15px; min-width: 0; }
+.account-setting-form label { display: grid; gap: 8px; font-size: 12px; }
+.account-setting-form .helper { margin-top: 0; font-size: 11px; }
+.account-save { position: relative; width: 100%; font-size: 13px; }
+.account-save:disabled { opacity: 1; cursor: wait; }
+.account-save-spinner { position: absolute; right: 14px; opacity: 0; transition: opacity 160ms ease; }
+.account-save[aria-busy='true'] .account-save-spinner { opacity: 1; }
+.account-action-status { min-height: 36px; margin: 10px 0 4px; }
+.recovery-code-card { margin: 17px 15px; border: 1px solid #56476c; border-radius: 16px; padding: 18px 15px; background: linear-gradient(140deg,#241d31,#19171f); }
+.recovery-code-caption { display: flex; gap: 8px; align-items: center; font-size: 9px; letter-spacing: 1.4px; color: #c7b4eb; font-weight: 700; }
+.recovery-code-value { display: block; user-select: all; overflow-wrap: anywhere; margin: 17px 0; font-size: 15px; line-height: 1.85; color: #e0d3ff; font-family: ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing: .8px; }
+.recovery-code-card p { color: #b3a9c4; font-size: 12px; line-height: 1.75; }
+.recovery-code-card p strong { color: #ddd0f4; font-weight: 600; overflow-wrap: anywhere; }
+.recovery-code-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 17px 0 14px; }
+.recovery-code-actions .secondary { min-width: 0; padding: 11px 8px; font-size: 11px; gap: 6px; background: #292132; border-color: #56476c; }
+.recovery-code-actions svg { flex-shrink: 0; }
+.recovery-code-card .recovery-code-warning { font-size: 10px; color: #968ba8; }
+.onboarding-content > .recovery-code-card { margin: 18px 0; }
+.onboarding-content .login-ticket { margin-bottom: 18px; }
+.onboarding-security-hint { margin: 18px 0; }
+.support-contact-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.support-contact-link:hover { color: #d9caff; }
+.support-contact-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.onboarding-forgot { margin-top: 2px; justify-content: center; width: 100%; color: #c2aee9; }
+.onboarding-anti-spam { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.onboarding-content .form-stack fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 19px; }
+.onboarding-submit { position: relative; }
+.onboarding-submit:disabled { opacity: 1; cursor: wait; }
+.onboarding-submit > .spin { position: absolute; right: 18px; opacity: 0; transition: opacity 160ms ease; }
+.onboarding-submit[aria-busy='true'] > .spin { opacity: 1; }
+.onboarding-submit[aria-busy='true'] > .onboarding-submit-arrow { opacity: 0; }
+.onboarding-submit-arrow { transition: opacity 160ms ease; }
+@media (max-width: 360px) { .recovery-code-actions { grid-template-columns: 1fr; } .recovery-code-value { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .account-setting-collapse,.account-setting-chevron,.account-setting-trigger,.account-save-spinner,.onboarding-submit > .spin,.onboarding-submit-arrow { transition: none; } }

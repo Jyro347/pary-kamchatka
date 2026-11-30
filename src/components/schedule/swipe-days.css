@@ -1,0 +1,42 @@
+.swipe-days-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+
+.swipe-days-hint {
+  margin: 2px 0 0;
+  color: #777184;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.swipe-days-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.swipe-days-pane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.swipe-days-pane[aria-hidden="true"] { pointer-events: none; }
+.swipe-days-stage .lesson-card { animation: none; }
+.swipe-days-dragging { cursor: grabbing; user-select: none; }
+.swipe-days-dragging .lesson-card:active { transform: none; }
+
+@media (pointer: fine) {
+  .swipe-days-stage { cursor: grab; }
+  .swipe-days-stage.swipe-days-dragging { cursor: grabbing; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-days-track { will-change: auto; }
+}

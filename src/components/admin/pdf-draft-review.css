@@ -1,0 +1,102 @@
+.pdf-draft-review {
+  display: grid;
+  gap: 8px;
+  max-height: min(55dvh, 480px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.pdf-review-item {
+  min-width: 0;
+  border: 1px solid #493a2c;
+  border-radius: 12px;
+  background: #282018;
+}
+
+.pdf-review-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+
+.pdf-review-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 11px;
+  color: #dfccae;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pdf-review-toggle > span:first-child { display: grid; gap: 4px; }
+.pdf-review-toggle strong { font-size: 13px; overflow-wrap: anywhere; }
+.pdf-review-toggle span span { color: #c1aa8c; font-size: 11px; }
+.pdf-review-toggle svg { flex-shrink: 0; }
+.pdf-review-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.pdf-review-toggle:hover { background: #33281e; }
+
+.pdf-review-confirm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-left: 1px solid #493a2c;
+  padding: 8px 12px;
+  color: #dfccae;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pdf-review-confirm input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  flex: none;
+  accent-color: #b9a4ff;
+  cursor: inherit;
+}
+
+.pdf-review-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  border-top: 1px solid #493a2c;
+  padding: 8px;
+}
+
+.pdf-review-panel {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid #484047;
+  border-radius: 8px;
+  background: #1e1a20;
+  overflow-wrap: anywhere;
+}
+
+.pdf-review-panel h4 { color: #e3d9ec; font-size: 12px; }
+.pdf-review-panel strong { color: #f1ebf3; font-size: 13px; }
+.pdf-review-panel p { color: #c4bac9; font-size: 12px; line-height: 1.45; }
+.pdf-review-panel canvas { width: 100%; height: auto; border-radius: 4px; }
+.pdf-review-source-text { white-space: pre-wrap; }
+
+@media (max-width: 640px) {
+  .pdf-review-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pdf-review-source { grid-column: 1 / -1; }
+  .pdf-review-confirm { padding-inline: 8px; }
+}
+
+@media (max-width: 380px) {
+  .pdf-review-confirm span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

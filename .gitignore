@@ -1,0 +1,17 @@
+/.swc
+/node_modules
+/.next
+/.data
+/.env
+/.env.local
+/.env*.tmp
+/backend/.env
+/backend/.venv
+/backend/__pycache__
+/backend/**/__pycache__
+/.pytest_cache
+/.vercel
+/СДАЧА_ФИНАЛЬНЫЙ_ПРОЕКТ_6.2
+/Финальный_проект_6.2.zip
+/docs
+*.pyc

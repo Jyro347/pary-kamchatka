@@ -1,0 +1,8 @@
+/* Saving a preference locks input without flashing the surrounding controls. */
+.settings-list .toggle:disabled {
+  opacity: 1;
+  cursor: wait;
+}
+.logout-button[aria-busy='false']:disabled {
+  opacity: 1;
+}
