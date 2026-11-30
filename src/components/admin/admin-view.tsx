@@ -6,7 +6,7 @@ import { ArrowLeft, Upload, FileText, Check, ChevronLeft, ChevronRight, Shield, 
 import type { DraftItem, Group, ImportDraft, Lesson, ScheduleSource } from '@/domain/types';
 import { collegeWeekType, MAX_PDF_BYTES, minuteClock, SPO_BELL_TIMES, type BellSchedule, type WeekType } from '@/domain/college-schedule';
 import { api, ApiError, errorMessage } from '@/lib/api/client';
-import { seedWeek, dateKey, addDays, formatDate, clock, dayIndex } from '@/domain/dates';
+import { dateKey, addDays, formatDate, clock, dayIndex } from '@/domain/dates';
 import { Dialog, DialogCloseButton } from '@/components/ui/dialog';
 import { Loading, ErrorState } from '@/components/ui/states';
 import { ManualScheduleEditor } from './manual-schedule-editor';
@@ -36,9 +36,9 @@ function difference(item: DraftItem) {
   return changes.join(' · ') || 'Без изменений';
 }
 
-export function AdminView({ groups }: { groups: Group[] }) {
-  const [week, setWeek] = useState(() => seedWeek(dateKey()));
-  const [weekType, setWeekType] = useState<WeekType | ''>(() => collegeWeekType(seedWeek(dateKey())) || '');
+export function AdminView({ groups, initialWeek }: { groups: Group[]; initialWeek: string }) {
+  const [week, setWeek] = useState(initialWeek);
+  const [weekType, setWeekType] = useState<WeekType | ''>(() => collegeWeekType(initialWeek) || '');
   const [bellTimes, setBellTimes] = useState<BellSchedule>(() => structuredClone(SPO_BELL_TIMES));
   const [weeks, setWeeks] = useState<WeekGroup[] | null>(null);
   const [error, setError] = useState('');

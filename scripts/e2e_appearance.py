@@ -136,12 +136,11 @@ def main():
                                   "url":fixture.BASE_WEB,"httpOnly":True,"sameSite":"Lax"}])
             context.add_init_script(f"""localStorage.setItem('pary:update:cat-and-design:v1:{uid}', 'seen');
                 localStorage.setItem('pary:pwa-install-reminder:v1:{uid}', '{{"disabled":true,"lastShownAt":0}}');""")
-            page, admin = context.new_page(), context.new_page()
+            page = context.new_page()
             page.clock.set_fixed_time(datetime.fromisoformat(week + "T01:00:00+00:00"))
             errors = []
-            for observed in (page, admin):
-                observed.on("pageerror", lambda error: errors.append(str(error)))
-                observed.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
             samples = {}
             page.goto(f"{fixture.BASE_WEB}/?date={week}")
             expect(page.locator(".bottom-nav")).to_be_visible()
@@ -152,7 +151,6 @@ def main():
                     for width, height in viewports:
                         size = {"width":width,"height":height}
                         page.set_viewport_size(size)
-                        admin.set_viewport_size(size)
                         tag = f"{design}-{mode}-{width}x{height}"
                         print(tag, flush=True)
                         navigate(page,"Профиль",width)
@@ -211,12 +209,14 @@ def main():
                             box(page,".marked-list article","h3",mode)
                             no_page_overflow(page,(tag,"attendance"))
 
-                        admin.goto(f"{fixture.BASE_WEB}/admin")
-                        expect(admin.locator(".admin-groups article").first).to_be_visible()
-                        capture(admin,directory,tag+"-admin")
+                        page.goto(f"{fixture.BASE_WEB}/admin")
+                        expect(page.locator("html")).to_have_attribute("data-color-mode", mode)
+                        expect(page.locator(".admin-groups article").first).to_be_visible()
+                        capture(page,directory,tag+"-admin")
                         if not audit_only:
-                            box(admin,".admin-groups article","h3",mode)
-                            no_page_overflow(admin,(tag,"admin"))
+                            box(page,".admin-groups article","h3",mode)
+                            no_page_overflow(page,(tag,"admin"))
+                        page.goto(f"{fixture.BASE_WEB}/?date={week}")
 
             if not audit_only:
                 page.reload()
