@@ -68,7 +68,7 @@ class TursoConnection:
                 "Authorization": f"Bearer {auth_token}",
                 "Content-Type": "application/json",
             },
-            timeout=10.0,
+            timeout=25.0,
         )
         self._baton: Optional[str] = None
         self.in_transaction = False
