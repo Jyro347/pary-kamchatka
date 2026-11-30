@@ -209,6 +209,8 @@ def test_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterator[dict[s
     db_file = str(tmp_path / "test_pary.db")
     tokens = _init_test_db(db_file)
     monkeypatch.setattr(settings, "database_url", f"file:{db_file}")
+    monkeypatch.setattr(settings, "turso_database_url", "")
+    monkeypatch.setattr(settings, "turso_auth_token", "")
     monkeypatch.setattr(settings, "app_env", "development")
     yield tokens
 
