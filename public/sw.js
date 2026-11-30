@@ -1,6 +1,6 @@
 /* Only public shell resources and the public teacher catalog enter a cache. */
 const CACHE_PREFIX = 'pary-public-shell-';
-const CACHE_VERSION = 'v16-appearance';
+const CACHE_VERSION = 'v17-ui';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const SHELL = ['/offline.html', '/offline.js', '/offline.css', '/offline-appearance.css', '/appearance-init.js', '/teachers.json', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png', '/fonts/golos-text-cyrillic-wght-normal.woff2', '/fonts/golos-text-latin-wght-normal.woff2', '/fonts/unbounded-cyrillic-wght-normal.woff2', '/fonts/unbounded-latin-wght-normal.woff2'];
 self.addEventListener('install', event => {

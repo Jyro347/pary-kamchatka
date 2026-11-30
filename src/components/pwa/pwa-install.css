@@ -1,24 +1,24 @@
 .pwa-install-support { margin: 20px 0; }
 .pwa-install-support > button { width: 100%; justify-content: center; line-height: 1.5; min-height: 50px; }
 .pwa-install-onboarding { margin-top: 22px; }
-.pwa-install-guide { margin-top: 16px; padding: 18px; border: 1px solid #35303f; border-radius: 20px; background: #16181d; }
-.pwa-install-guide h2 { margin: 0 0 14px; font-family: "Golos Text Variable", sans-serif; font-size: 14px; line-height: 1.5; color: #e6def3; }
-.pwa-install-guide ol { margin: 0; padding-left: 21px; color: #a5a7b4; font-size: 12px; line-height: 1.75; }
+.pwa-install-guide { margin-top: 16px; padding: 18px; border: 1px solid var(--ui-line, #35303f); border-radius: 20px; background: var(--ui-surface, #16181d); }
+.pwa-install-guide h2 { margin: 0 0 14px; font-family: "Golos Text Variable", sans-serif; font-size: 14px; line-height: 1.5; color: var(--ui-text, #e6def3); }
+.pwa-install-guide ol { margin: 0; padding-left: 21px; color: var(--ui-muted, #a5a7b4); font-size: 12px; line-height: 1.75; }
 .pwa-install-guide li + li { margin-top: 9px; }
-.pwa-install-guide li svg { display: inline; vertical-align: -3px; color: #b9a4ff; }
+.pwa-install-guide li svg { display: inline; vertical-align: -3px; color: var(--ui-accent-text, #b9a4ff); }
 .pwa-install-guide .pwa-help { margin: 14px 0 0; font-size: 11px; line-height: 1.7; }
-.pwa-install-confirmed { display: flex; align-items: flex-start; gap: 10px; padding: 16px; margin: 20px 0; border: 1px solid #54416a; border-radius: 18px; background: #282034; color: #d9c8f6; }
+.pwa-install-confirmed { display: flex; align-items: flex-start; gap: 10px; padding: 16px; margin: 20px 0; border: 1px solid var(--ui-line, #54416a); border-radius: 18px; background: var(--ui-surface, #282034); color: var(--ui-text, #d9c8f6); }
 .pwa-install-confirmed svg { flex-shrink: 0; margin-top: 3px; }
 .pwa-install-confirmed p { margin: 0; font-size: 13px; line-height: 1.7; }
-.pwa-install-preview { display: flex; align-items: center; gap: 15px; padding: 18px; background: linear-gradient(130deg, #241c32, #16181d); border: 1px solid #463357; border-radius: 22px; margin: 22px 0; }
+.pwa-install-preview { display: flex; align-items: center; gap: 15px; padding: 18px; background: var(--ui-selected, linear-gradient(130deg, #241c32, #16181d)); border: 1px solid var(--ui-line, #463357); border-radius: 22px; margin: 22px 0; }
 .pwa-install-preview .brand-mark { width: 57px; height: 57px; font-size: 38px; border-radius: 18px; flex-shrink: 0; }
-.pwa-install-preview strong { display: block; font-size: 17px; color: #f3edf9; }
-.pwa-install-preview small { display: block; margin-top: 5px; font-size: 11px; line-height: 1.5; color: #9c94a9; }
+.pwa-install-preview strong { display: block; font-size: 17px; color: var(--ui-text, #f3edf9); }
+.pwa-install-preview small { display: block; margin-top: 5px; font-size: 11px; line-height: 1.5; color: var(--ui-muted, #9c94a9); }
 .pwa-onboarding-actions { display: grid; gap: 12px; margin-top: 22px; }
 .pwa-onboarding-actions .secondary { width: 100%; }
-.pwa-reminder-copy { margin: -6px 0 0; color: #a5adbb; font-size: 13px; line-height: 1.7; }
+.pwa-reminder-copy { margin: -6px 0 0; color: var(--ui-muted, #a5adbb); font-size: 13px; line-height: 1.7; }
 .pwa-reminder .pwa-install-preview { margin: 20px 0; }
 .pwa-reminder .pwa-install-support { margin: 0 0 20px; }
-.pwa-reminder-preference { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 12px; border: 1px solid #393145; border-radius: 14px; background: #211c29; color: #d5c9e9; font-size: 13px; cursor: pointer; }
-.pwa-reminder-preference input { appearance: auto; width: 20px; height: 20px; min-height: 0; padding: 0; flex-shrink: 0; accent-color: #b9a4ff; }
+.pwa-reminder-preference { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--ui-line, #393145); border-radius: 14px; background: var(--ui-surface, #211c29); color: var(--ui-text, #d5c9e9); font-size: 13px; cursor: pointer; }
+.pwa-reminder-preference input { appearance: auto; width: 20px; height: 20px; min-height: 0; padding: 0; flex-shrink: 0; accent-color: var(--ui-accent-text, #b9a4ff); }
 .pwa-reminder-later { width: 100%; margin-top: 14px; }

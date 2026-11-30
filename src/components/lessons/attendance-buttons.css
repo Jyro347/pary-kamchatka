@@ -26,7 +26,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(ellipse at center, #c7b3ff26, transparent 75%);
+  background: var(--ui-accent, radial-gradient(ellipse at center, #c7b3ff26, transparent 75%));
   opacity: 0;
   transform: scale(.65);
   transition: opacity 340ms ease, transform 440ms cubic-bezier(.22,.8,.3,1);
@@ -35,7 +35,7 @@
   background: var(--mark-fill);
   border-color: var(--mark-border);
   color: var(--mark-color);
-  box-shadow: 0 0 20px #b9a4ff0d, inset 0 1px 0 #ffffff08;
+  box-shadow: var(--ui-shadow, 0 0 20px #b9a4ff0d, inset 0 1px 0 #ffffff08);
 }
 .attendance-choice[aria-pressed='true']::before {
   opacity: 1;

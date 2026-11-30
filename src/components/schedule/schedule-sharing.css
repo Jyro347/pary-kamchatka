@@ -6,23 +6,23 @@
   min-height: 46px;
   padding: 9px 13px;
   margin: 10px 0 14px;
-  border: 1px solid #5c4878;
+  border: 1px solid var(--ui-line, #5c4878);
   border-radius: 14px;
-  background: #261e34;
-  color: #dbc8ff;
+  background: var(--ui-surface, #261e34);
+  color: var(--ui-text, #dbc8ff);
   text-align: left;
   font-size: 13px;
   font-weight: 650;
 }
 .publication-summary-button > span { display: flex; align-items: center; gap: 8px; flex: 1; }
-.publication-summary-button small { border-radius: 8px; background: #49365f; padding: 2px 7px; }
+.publication-summary-button small { border-radius: 8px; background: var(--ui-surface, #49365f); padding: 2px 7px; }
 .history-summary-button { margin: 0 0 20px; }
 .history-summary-button > svg { flex-shrink: 0; }
 .history-timeline-label {
-  border-top: 1px solid #383042;
+  border-top: 1px solid var(--ui-line, #383042);
   margin: 0 0 14px;
   padding-top: 14px;
-  color: #b9aaca;
+  color: var(--ui-muted, #b9aaca);
   font-size: 12px;
   font-weight: 650;
 }
@@ -34,16 +34,16 @@
   gap: 12px;
   text-align: left;
   padding: 13px;
-  border: 1px solid #40354f;
+  border: 1px solid var(--ui-line, #40354f);
   border-radius: 13px;
-  background: #211b2a;
+  background: var(--ui-surface, #211b2a);
 }
 .publication-summary-list button > span { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
-.publication-summary-list small, .publication-summary-list svg { color: #c5aef1; flex-shrink: 0; }
-.publication-summary-list strong { color: #f0e9fa; font-size: 14px; }
-.publication-summary-list button span span { color: #bdb0ca; font-size: 12px; }
+.publication-summary-list small, .publication-summary-list svg { color: var(--ui-accent-text, #c5aef1); flex-shrink: 0; }
+.publication-summary-list strong { color: var(--ui-text, #f0e9fa); font-size: 14px; }
+.publication-summary-list button span span { color: var(--ui-muted, #bdb0ca); font-size: 12px; }
 .schedule-day-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
-.day-share-button.icon-button { width: 44px; height: 44px; flex-shrink: 0; color: #c5aef1; }
-.day-share-preview { display: block; width: 100%; height: auto; border: 1px solid #40354f; border-radius: 14px; }
+.day-share-button.icon-button { width: 44px; height: 44px; flex-shrink: 0; color: var(--ui-text, #c5aef1); }
+.day-share-preview { display: block; width: 100%; height: auto; border: 1px solid var(--ui-line, #40354f); border-radius: 14px; }
 .day-share-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
 .day-share-actions > * { display: inline-flex; justify-content: center; align-items: center; gap: 7px; flex: 1; }

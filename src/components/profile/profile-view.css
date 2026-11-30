@@ -6,3 +6,8 @@
 .logout-button[aria-busy='false']:disabled {
   opacity: 1;
 }
+
+.profile-card > div:nth-child(2) { min-width: 0; }
+.profile-card h2 { overflow-wrap: anywhere; }
+.profile-status:empty { display: none; }
+.profile-column { min-width: 0; }

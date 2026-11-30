@@ -1,10 +1,10 @@
 .account-settings-list {
   overflow: hidden;
-  border: 1px solid #303039;
+  border: 1px solid var(--ui-control-line, #303039);
   border-radius: 17px;
-  background: #15161b;
+  background: var(--ui-selected, #15161b);
 }
-.account-setting + .account-setting { border-top: 1px solid #2b2c33; }
+.account-setting + .account-setting { border-top: 1px solid var(--ui-line, #2b2c33); }
 .account-setting-trigger {
   display: flex;
   width: 100%;
@@ -14,13 +14,13 @@
   padding: 17px 15px;
   transition: background-color 280ms ease;
 }
-.account-setting-trigger:hover { background: #1b1923; }
+.account-setting-trigger:hover { background: var(--ui-hover, #1b1923); }
 .account-setting-trigger:disabled { opacity: 1; cursor: wait; }
 .account-setting-trigger .setting-icon { flex-shrink: 0; }
 .account-setting-heading { flex: 1; min-width: 0; }
 .account-setting-heading strong { display: block; font-size: 13px; font-weight: 600; }
 .account-setting-heading small { display: block; color: var(--muted); font-size: 11px; line-height: 1.65; margin-top: 3px; }
-.account-setting-chevron { flex-shrink: 0; color: #9890aa; transition: transform 380ms var(--motion-ease); }
+.account-setting-chevron { flex-shrink: 0; color: var(--ui-muted, #9890aa); transition: transform 380ms var(--motion-ease); }
 .account-setting[data-open='true'] .account-setting-chevron { transform: rotate(180deg); }
 .account-setting-collapse {
   display: grid;
@@ -45,22 +45,22 @@
 .account-save-spinner { position: absolute; right: 14px; opacity: 0; transition: opacity 160ms ease; }
 .account-save[aria-busy='true'] .account-save-spinner { opacity: 1; }
 .account-action-status { min-height: 36px; margin: 10px 0 4px; }
-.recovery-code-card { margin: 17px 15px; border: 1px solid #56476c; border-radius: 16px; padding: 18px 15px; background: linear-gradient(140deg,#241d31,#19171f); }
-.recovery-code-caption { display: flex; gap: 8px; align-items: center; font-size: 9px; letter-spacing: 1.4px; color: #c7b4eb; font-weight: 700; }
-.recovery-code-value { display: block; user-select: all; overflow-wrap: anywhere; margin: 17px 0; font-size: 15px; line-height: 1.85; color: #e0d3ff; font-family: ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing: .8px; }
-.recovery-code-card p { color: #b3a9c4; font-size: 12px; line-height: 1.75; }
-.recovery-code-card p strong { color: #ddd0f4; font-weight: 600; overflow-wrap: anywhere; }
+.recovery-code-card { margin: 17px 15px; border: 1px solid var(--ui-line, #56476c); border-radius: 16px; padding: 18px 15px; background: var(--ui-surface, linear-gradient(140deg,#241d31,#19171f)); }
+.recovery-code-caption { display: flex; gap: 8px; align-items: center; font-size: 9px; letter-spacing: 1.4px; color: var(--ui-text, #c7b4eb); font-weight: 700; }
+.recovery-code-value { display: block; user-select: all; overflow-wrap: anywhere; margin: 17px 0; font-size: 15px; line-height: 1.85; color: var(--ui-text, #e0d3ff); font-family: ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing: .8px; }
+.recovery-code-card p { color: var(--ui-muted, #b3a9c4); font-size: 12px; line-height: 1.75; }
+.recovery-code-card p strong { color: var(--ui-text, #ddd0f4); font-weight: 600; overflow-wrap: anywhere; }
 .recovery-code-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 17px 0 14px; }
-.recovery-code-actions .secondary { min-width: 0; padding: 11px 8px; font-size: 11px; gap: 6px; background: #292132; border-color: #56476c; }
+.recovery-code-actions .secondary { min-width: 0; padding: 11px 8px; font-size: 11px; gap: 6px; background: var(--ui-control, #292132); border-color: var(--ui-control-line, #56476c); }
 .recovery-code-actions svg { flex-shrink: 0; }
-.recovery-code-card .recovery-code-warning { font-size: 10px; color: #968ba8; }
+.recovery-code-card .recovery-code-warning { font-size: 10px; color: var(--ui-warning-text, #968ba8); }
 .onboarding-content > .recovery-code-card { margin: 18px 0; }
 .onboarding-content .login-ticket { margin-bottom: 18px; }
 .onboarding-security-hint { margin: 18px 0; }
 .support-contact-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.support-contact-link:hover { color: #d9caff; }
+.support-contact-link:hover { color: var(--ui-text, #d9caff); }
 .support-contact-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-.onboarding-forgot { margin-top: 2px; justify-content: center; width: 100%; color: #c2aee9; }
+.onboarding-forgot { margin-top: 2px; justify-content: center; width: 100%; color: var(--ui-text, #c2aee9); }
 .onboarding-anti-spam { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .onboarding-content .form-stack fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 19px; }
 .onboarding-submit { position: relative; }

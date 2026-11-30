@@ -20,8 +20,8 @@
 - **Реализованные возможности:** выделенный backend на FastAPI с модульной структурой (`main.py`, `config.py`, `models/`, `routers/`, `services/`, `core/`, `tests/`), настройка CORS через `.env` (`CORS_ORIGINS`), валидация Pydantic v2, унифицированные HTTP-ошибки, Swagger UI (`/docs`), `/health`, проверка сессий и ролей.
 - **Файлы:** [`backend/main.py`](backend/main.py), [`backend/config.py`](backend/config.py), [`backend/models/schemas.py`](backend/models/schemas.py), [`backend/routers/health.py`](backend/routers/health.py), [`backend/routers/schedule.py`](backend/routers/schedule.py), [`backend/routers/admin.py`](backend/routers/admin.py), [`backend/core/security.py`](backend/core/security.py).
 - **Ручная проверка:** запуск `uvicorn backend.main:app --port 8000`, открытие `http://localhost:8000/health` и `http://localhost:8000/docs`.
-- **Автоматизированная проверка:** `pytest backend/tests/test_api.py` — 9/9 тестов пройдено.
-- **Ограничения:** текущее подключение к БД в Python ориентировано на локальный SQLite (`.data/pary.db`); для удалённой Turso в production потребуется адаптер `libsql`.
+- **Автоматизированная проверка:** весь набор `pytest backend/tests` проходит 15 тестов, включая SQLite, авторизацию и работу с ответами Turso Hrana.
+- **Развёртывание:** Next.js и FastAPI используют одну SQLite локально. В production FastAPI на Render использует существующую Turso через Hrana HTTP v2. Готовность базы видна в `/health`.
 - **Обоснованная оценка:** 10/10 — все структурные, функциональные и конфигурационные требования выполнены.
 
 ### Критерий №2 — Backend: real-time технология (10 баллов)
@@ -49,5 +49,6 @@
 - **Обоснованная оценка:** 6/6 — подтверждено реальным многовкладочным E2E-тестом.
 
 ### Критерий №5 — Защита проекта (4 балла)
+- **Визуальная проверка:** Playwright открывает расписание, посещаемость, профиль, настройки и административную панель на восьми разрешениях. Проверяются вычисленные цвета, контраст и геометрия карточек.
 - **Подготовленные материалы:** [`README.md`](README.md), [`PROJECT_REPORT.md`](PROJECT_REPORT.md), [`REQUIREMENTS_AUDIT.md`](REQUIREMENTS_AUDIT.md), [`PROGRESS.md`](PROGRESS.md), [`CRITERIA.md`](CRITERIA.md), реальные скриншоты в [`docs/screenshots/`](docs/screenshots/).
 - **Примечание:** письменная документация и демонстрационные материалы не гарантируют автоматическое получение 4 баллов; итоговую оценку выставляет преподаватель.

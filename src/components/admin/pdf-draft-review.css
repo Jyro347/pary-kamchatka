@@ -8,9 +8,9 @@
 
 .pdf-review-item {
   min-width: 0;
-  border: 1px solid #493a2c;
+  border: 1px solid var(--ui-line, #493a2c);
   border-radius: 12px;
-  background: #282018;
+  background: var(--ui-surface, #282018);
 }
 
 .pdf-review-row {
@@ -28,25 +28,25 @@
   background: transparent;
   border: 0;
   border-radius: 11px;
-  color: #dfccae;
+  color: var(--ui-warning-text, #dfccae);
   text-align: left;
   cursor: pointer;
 }
 
 .pdf-review-toggle > span:first-child { display: grid; gap: 4px; }
 .pdf-review-toggle strong { font-size: 13px; overflow-wrap: anywhere; }
-.pdf-review-toggle span span { color: #c1aa8c; font-size: 11px; }
+.pdf-review-toggle span span { color: var(--ui-warning-text, #c1aa8c); font-size: 11px; }
 .pdf-review-toggle svg { flex-shrink: 0; }
 .pdf-review-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
-.pdf-review-toggle:hover { background: #33281e; }
+.pdf-review-toggle:hover { background: var(--ui-hover, #33281e); }
 
 .pdf-review-confirm {
   display: flex;
   align-items: center;
   gap: 6px;
-  border-left: 1px solid #493a2c;
+  border-left: 1px solid var(--ui-line, #493a2c);
   padding: 8px 12px;
-  color: #dfccae;
+  color: var(--ui-warning-text, #dfccae);
   font-size: 11px;
   cursor: pointer;
 }
@@ -56,7 +56,7 @@
   height: 18px;
   min-height: 0;
   flex: none;
-  accent-color: #b9a4ff;
+  accent-color: var(--ui-accent-text, #b9a4ff);
   cursor: inherit;
 }
 
@@ -64,7 +64,7 @@
   display: grid;
   grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
   gap: 8px;
-  border-top: 1px solid #493a2c;
+  border-top: 1px solid var(--ui-line, #493a2c);
   padding: 8px;
 }
 
@@ -73,15 +73,15 @@
   align-content: start;
   gap: 6px;
   padding: 10px;
-  border: 1px solid #484047;
+  border: 1px solid var(--ui-line, #484047);
   border-radius: 8px;
-  background: #1e1a20;
+  background: var(--ui-surface, #1e1a20);
   overflow-wrap: anywhere;
 }
 
-.pdf-review-panel h4 { color: #e3d9ec; font-size: 12px; }
-.pdf-review-panel strong { color: #f1ebf3; font-size: 13px; }
-.pdf-review-panel p { color: #c4bac9; font-size: 12px; line-height: 1.45; }
+.pdf-review-panel h4 { color: var(--ui-text, #e3d9ec); font-size: 12px; }
+.pdf-review-panel strong { color: var(--ui-text, #f1ebf3); font-size: 13px; }
+.pdf-review-panel p { color: var(--ui-muted, #c4bac9); font-size: 12px; line-height: 1.45; }
 .pdf-review-panel canvas { width: 100%; height: auto; border-radius: 4px; }
 .pdf-review-source-text { white-space: pre-wrap; }
 

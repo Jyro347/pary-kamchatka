@@ -8,7 +8,7 @@
 
 .swipe-days-hint {
   margin: 2px 0 0;
-  color: #777184;
+  color: var(--ui-muted, #777184);
   font-size: 10px;
   line-height: 1.6;
 }

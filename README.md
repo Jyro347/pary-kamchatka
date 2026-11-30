@@ -144,23 +144,25 @@ $env:PARY_LOCAL_PRODUCTION_TEST='1'; $env:DATABASE_URL='file:.data/pary.db'; npm
 4. Нажмите «Сохранить» — в первом окне статус пары мгновенно изменится (появится бейдж `ОТМЕНЕНО` и строка статуса `«...» — занятие отменено`) без перезагрузки страницы.
 
 ## Инструкция деплоя
+Приложение доступно на [Vercel](https://pary-kamchatka.vercel.app), а документация действующего FastAPI открывается на [Render](https://pary-fastapi-backend.onrender.com/docs). Оба сервиса используют существующую Turso. Для Preview используется отдельная база с демонстрационным расписанием.
+
 - **Frontend (Vercel):** задайте `NEXT_PUBLIC_API_URL=https://<api-domain>` и `NEXT_PUBLIC_WS_URL=wss://<api-domain>`, а также `TURSO_DATABASE_URL` и `TURSO_AUTH_TOKEN`.
 - **Backend (Railway / Render / VPS):** используйте [`backend/Dockerfile`](backend/Dockerfile), запуск `uvicorn backend.main:app --host 0.0.0.0 --port 8000 --workers 1`, задайте `CORS_ORIGINS=https://<frontend-domain>` и `APP_ENV=production`.
 
 ## Результаты тестирования
 - `backend\.venv\Scripts\python.exe -m pytest backend/tests -v`: **15 passed** (REST API, CORS, роли, оптимистическая блокировка, Turso Hrana v2, запрет небезопасных секретов, WS-авторизация и одноразовые тикеты, Origin-фильтр, targeted/broadcast доставка, изоляция групп).
 - `npm.cmd run typecheck` (`tsc --noEmit`): **успешно (0 ошибок)**.
-- `npm.cmd run build`: **успешно** (production-сборка Next.js 16.4.3).
+- `npm.cmd run build` проверяет production-сборку Next.js 16.4.6.
 - `backend\.venv\Scripts\python.exe scripts/e2e_realtime.py` (Playwright, 3 контекста): **PASSED** — подтверждено обновление UI студента через WebSocket при отмене пары без перезагрузки (`0 reloads`) и отсутствие утечки targeted-событий в другую группу.
 
 ## Известные ограничения
-1. `ConnectionManager` хранит соединения в памяти одного процесса Uvicorn (`--workers 1`); для многопроцессного масштабирования необходим Redis Pub/Sub.
-2. При деплое Next.js на Vercel с удалённой Turso БД Python-бэкенд в текущей конфигурации использует локальный SQLite (`sqlite3`); для работы с удалённой Turso в production потребуется подключение через `libsql-client` / HTTP API Turso.
-3. `npm run lint` требует настройки `eslint.config.mjs` (конфигурация ESLint v9 отсутствовала в исходном репозитории).
+`ConnectionManager` хранит соединения в памяти одного процесса Uvicorn (`--workers 1`). Для многопроцессного масштабирования потребуется общий канал доставки событий.
 
 ## Оформление и проверка
 
 В «Профиль → Внешний вид» можно независимо выбрать обычный или зеркальный стиль, светлую, тёмную или системную тему и форму углов. Системный режим следит за выбором ОС, а офлайн-страница использует последнее оформление браузера.
+
+Цвета светлых тем определены в `src/app/light-theme.css`. Компоненты используют семантические переменные фона, текста, действий и статусов. Профиль использует две независимые колонки на компьютере и последовательный поток на узких экранах. Визуальный сценарий проверяет пять экранов в четырёх темах на восьми разрешениях и сохраняет скриншоты и измерения.
 
 Для локальной проверки используется Node.js 22 или новее и Python 3.11. Существующая SQLite и облачная Turso используют одну схему миграций. При работе FastAPI в облаке задайте адреса HTTPS/WSS и два одинаковых серверных секрета на Render и Vercel. Укажите точные разрешённые Origin для Production и Preview. ConnectionManager использует память одного Uvicorn worker. Для нескольких экземпляров потребуется общая доставка событий.
 

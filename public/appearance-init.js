@@ -8,7 +8,7 @@
     document.documentElement.dataset.colorMode = light ? 'light' : 'dark';
     document.documentElement.dataset.visualStyle = style === 'classic' ? 'classic' : 'glass';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content',
-      light ? (style === 'classic' ? '#f4f5f8' : '#ececfb') : '#0b0d10');
+      light ? (style === 'classic' ? '#f6f7fb' : '#edecf8') : '#0b0d10');
   }
   function read() {
     try { preference = localStorage.getItem(storageKey) || 'glass:standard'; } catch { /* Keep the active mode. */ }

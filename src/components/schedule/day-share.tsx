@@ -31,6 +31,11 @@ async function renderDayImage(day: SharedDay) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas unavailable');
+  const theme = getComputedStyle(document.documentElement);
+  const color = (token: string, fallback: string) => theme.getPropertyValue(token).trim() || fallback;
+  const ink = color('--ui-text', '#f9f4ff');
+  const muted = color('--ui-muted', '#a99db7');
+  const accent = color('--ui-accent-text', '#c9b6ff');
   const width = 640;
   const titleFont = 'bold 25px system-ui, sans-serif';
   ctx.font = titleFont;
@@ -46,28 +51,28 @@ async function renderDayImage(day: SharedDay) {
     ctx.fillStyle = color;
     ctx.fillText(text, x, y);
   };
-  ctx.fillStyle = '#141119';
+  ctx.fillStyle = color('--ui-canvas', '#141119');
   ctx.fillRect(0, 0, width, height);
-  ctx.fillStyle = '#b9a4ff';
+  ctx.fillStyle = color('--ui-accent', '#b9a4ff');
   ctx.fillRect(0, 0, width, 6);
-  draw(`ПАРЫ  /  ${day.group}`, 30, 45, 'bold 19px system-ui', '#c9b6ff');
-  draw(formatDate(day.date, { weekday: 'long', day: 'numeric', month: 'long' }), 30, 93, 'bold 34px system-ui', '#f9f4ff');
+  draw(`ПАРЫ  /  ${day.group}`, 30, 45, 'bold 19px system-ui', accent);
+  draw(formatDate(day.date, { weekday: 'long', day: 'numeric', month: 'long' }), 30, 93, 'bold 34px system-ui', ink);
   let y = 120;
   for (const { lesson, lines } of rows) {
-    ctx.fillStyle = '#383042';
+    ctx.fillStyle = color('--ui-divider', '#383042');
     ctx.fillRect(30, y, 580, 1);
-    draw(clock(lesson.startsAt), 30, y + 37, titleFont, '#d3c0ff');
-    draw(clock(lesson.endsAt), 30, y + 64, '18px system-ui', '#a99db7');
-    lines.forEach((line, index) => draw(line, 170, y + 37 + index * 30, titleFont, '#f9f4ff'));
+    draw(clock(lesson.startsAt), 30, y + 37, titleFont, color('--ui-accent-text', '#d3c0ff'));
+    draw(clock(lesson.endsAt), 30, y + 64, '18px system-ui', muted);
+    lines.forEach((line, index) => draw(line, 170, y + 37 + index * 30, titleFont, ink));
     const location = lesson.deliveryMode === 'remote' ? 'Дистанционно' : lesson.room ? `Ауд. ${lesson.room}` : 'Кабинет уточняется';
     ctx.save();
     ctx.beginPath(); ctx.rect(170, y, 440, 62 + lines.length * 30); ctx.clip();
-    draw(location, 170, y + 36 + lines.length * 30, '19px system-ui', '#bbb0c7');
+    draw(location, 170, y + 36 + lines.length * 30, '19px system-ui', color('--ui-muted', '#bbb0c7'));
     ctx.restore();
     y += 62 + lines.length * 30;
   }
-  if (!rows.length) draw('На этот день пар нет', 30, y + 35, titleFont, '#f9f4ff');
-  draw('pary-kamchatka.vercel.app  ·  UTC+12', 30, height - 23, '16px system-ui', '#a99db7');
+  if (!rows.length) draw('На этот день пар нет', 30, y + 35, titleFont, ink);
+  draw('pary-kamchatka.vercel.app  ·  UTC+12', 30, height - 23, '16px system-ui', muted);
   const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('PNG unavailable')), 'image/png'));
   return { file: new File([blob], `pary-${day.date}.png`, { type: 'image/png' }), width, height };
 }

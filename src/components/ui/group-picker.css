@@ -11,19 +11,19 @@
   width: 100%;
   min-height: 62px;
   padding: 10px 13px;
-  border: 1px solid #393345;
+  border: 1px solid var(--ui-control-line, #393345);
   border-radius: 17px;
-  background-color: #20232a;
-  background-image: linear-gradient(115deg, #b9a4ff0a, transparent 80%);
+  background-color: var(--ui-control-solid, #20232a);
+  background-image: var(--ui-control-image, linear-gradient(115deg, #b9a4ff0a, transparent 80%));
   text-align: left;
-  box-shadow: inset 0 1px #ffffff05;
+  box-shadow: var(--ui-shadow, inset 0 1px #ffffff05);
   transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
 }
 
 .group-picker-trigger:hover:not(:disabled),
 .group-picker-trigger[aria-expanded='true'] {
-  border-color: #8d75bc;
-  background-color: #2a2435;
+  border-color: var(--ui-control-line, #8d75bc);
+  background-color: var(--ui-hover-solid, #2a2435);
 }
 
 .group-picker-trigger:active:not(:disabled) { transform: scale(.985); }
@@ -35,13 +35,13 @@
   height: 36px;
   flex-shrink: 0;
   color: var(--accent);
-  background: #b9a4ff12;
+  background: var(--ui-selected, #b9a4ff12);
   border-radius: 11px;
 }
 .group-picker-value { min-width: 0; flex: 1; }
-.group-picker-value strong { display: block; color: #eee8fc; font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
-.group-picker-value small { display: block; margin-top: 1px; color: #9991ab; font-size: 10px; font-weight: 400; }
-.group-picker-chevron { flex-shrink: 0; color: #ab9bbb; transition: transform 320ms cubic-bezier(.22, 1, .36, 1); }
+.group-picker-value strong { display: block; color: var(--ui-text, #eee8fc); font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+.group-picker-value small { display: block; margin-top: 1px; color: var(--ui-muted, #9991ab); font-size: 10px; font-weight: 400; }
+.group-picker-chevron { flex-shrink: 0; color: var(--ui-muted, #ab9bbb); transition: transform 320ms cubic-bezier(.22, 1, .36, 1); }
 .group-picker-trigger[aria-expanded='true'] .group-picker-chevron { transform: rotate(180deg); }
 .group-form .group-picker-trigger { min-height: 62px; }
 .group-form > .secondary { align-self: stretch; padding-left: 15px; padding-right: 15px; }
@@ -49,33 +49,33 @@
 .group-picker-sheet { padding-bottom: max(0px, env(safe-area-inset-bottom)); }
 .group-picker-intro { margin: -7px 0 16px; color: var(--muted); font-size: 12px; line-height: 1.65; }
 .group-picker-search { position: relative; display: flex; align-items: center; }
-.group-picker-search > svg { position: absolute; left: 14px; color: #9991ab; pointer-events: none; }
-.group-picker-search input { padding: 13px 44px; min-height: 49px; border: 1px solid #37313f; background: #202029; border-radius: 15px; font-size: 16px; }
+.group-picker-search > svg { position: absolute; left: 14px; color: var(--ui-accent-text, #9991ab); pointer-events: none; }
+.group-picker-search input { padding: 13px 44px; min-height: 49px; border: 1px solid var(--ui-control-line, #37313f); background: var(--ui-control, #202029); border-radius: 15px; font-size: 16px; }
 .group-picker-search input::-webkit-search-cancel-button { display: none; }
-.group-picker-clear { position: absolute; display: grid; place-items: center; right: 3px; width: 44px; height: 44px; color: #bbb1cd; border-radius: 13px; }
-.group-picker-clear:hover { background: #b9a4ff0e; }
-.group-picker-caption { display: flex; justify-content: space-between; gap: 12px; margin: 18px 1px 10px; color: #9b94a8; font-size: 11px; }
-.group-picker-caption > span:first-child { color: #d3cbdc; font-weight: 600; }
-.group-picker-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; max-height: min(46dvh, 390px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #5d486f transparent; padding: 3px 3px 4px; margin: -3px -3px 0; }
-.group-picker-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 68px; padding: 12px 13px; border: 1px solid #30313b; border-radius: 15px; background-color: #1c1f26; background-image: linear-gradient(120deg, #b9a4ff06, transparent); text-align: left; transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease; }
+.group-picker-clear { position: absolute; display: grid; place-items: center; right: 3px; width: 44px; height: 44px; color: var(--ui-muted, #bbb1cd); border-radius: 13px; }
+.group-picker-clear:hover { background: var(--ui-hover, #b9a4ff0e); }
+.group-picker-caption { display: flex; justify-content: space-between; gap: 12px; margin: 18px 1px 10px; color: var(--ui-muted, #9b94a8); font-size: 11px; }
+.group-picker-caption > span:first-child { color: var(--ui-text, #d3cbdc); font-weight: 600; }
+.group-picker-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; max-height: min(46dvh, 390px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ui-line, #5d486f) transparent; padding: 3px 3px 4px; margin: -3px -3px 0; }
+.group-picker-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 68px; padding: 12px 13px; border: 1px solid var(--ui-line, #30313b); border-radius: 15px; background-color: var(--ui-solid, #1c1f26); background-image: var(--ui-control-image, linear-gradient(120deg, #b9a4ff06, transparent)); text-align: left; transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease; }
 .group-picker-option > span:first-child { min-width: 0; }
-.group-picker-option strong { display: block; color: #e0e0e7; font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
-.group-picker-option small { display: block; color: #858492; font-size: 10px; margin-top: 3px; }
-.group-picker-option:hover { border-color: #665475; background-color: #272232; }
+.group-picker-option strong { display: block; color: var(--ui-text, #e0e0e7); font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+.group-picker-option small { display: block; color: var(--ui-muted, #858492); font-size: 10px; margin-top: 3px; }
+.group-picker-option:hover { border-color: var(--ui-control-line, #665475); background-color: var(--ui-hover-solid, #272232); }
 .group-picker-option:active { transform: scale(.97); }
 .group-picker-option:focus-visible { outline-offset: 1px; }
-.group-picker-selection { width: 14px; height: 14px; flex-shrink: 0; border: 1px solid #52515e; border-radius: 50%; transition: border-color 220ms ease, background 220ms ease, box-shadow 220ms ease; }
-.group-picker-selected { background-color: #322741; border-color: #9a80cc; box-shadow: inset 0 1px #e4d7ff0a; }
-.group-picker-selected strong { color: #e6d9ff; }
+.group-picker-selection { width: 14px; height: 14px; flex-shrink: 0; border: 1px solid var(--ui-control-line, #52515e); border-radius: 50%; transition: border-color 220ms ease, background 220ms ease, box-shadow 220ms ease; }
+.group-picker-selected { background-color: var(--ui-selected-solid, #322741); border-color: var(--ui-control-line, #9a80cc); box-shadow: var(--ui-focus-shadow, inset 0 1px #e4d7ff0a); }
+.group-picker-selected strong { color: var(--ui-accent-text, #e6d9ff); }
 .group-picker-selected small { color: var(--accent); }
-.group-picker-selected .group-picker-selection { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 3px #b9a4ff14; }
+.group-picker-selected .group-picker-selection { border-color: var(--accent); background: var(--accent); box-shadow: var(--ui-focus-shadow, 0 0 0 3px #b9a4ff14); }
 .group-picker-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 10px 10px; color: var(--muted); }
 .group-picker-empty > svg { color: var(--accent); margin-bottom: 12px; }
-.group-picker-empty strong { color: #e3ddeb; font-size: 15px; }
+.group-picker-empty strong { color: var(--ui-text, #e3ddeb); font-size: 15px; }
 .group-picker-empty p { max-width: 260px; margin-top: 7px; font-size: 12px; }
 .group-picker-empty .text-button { color: var(--accent); margin-top: 8px; }
 .onboarding-group-field { display: grid; gap: 8px; }
-.onboarding-group-field > label { color: #a5abb7; font-size: 12px; font-weight: 500; }
+.onboarding-group-field > label { color: var(--ui-muted, #a5abb7); font-size: 12px; font-weight: 500; }
 
 @media (max-width: 359px) {
   .group-picker-trigger { gap: 8px; padding: 9px 10px; }
