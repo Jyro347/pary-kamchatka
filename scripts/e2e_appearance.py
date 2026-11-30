@@ -19,6 +19,9 @@ def main() -> None:
                 "name": "pary_session", "value": users["st1_token"], "domain": "localhost",
                 "path": "/", "httpOnly": True, "sameSite": "Lax",
             }])
+            context.add_init_script(
+                f"localStorage.setItem('pary:update:cat-and-design:v1:{users['st1_id']}', 'seen')"
+            )
             page = context.new_page()
             errors: list[str] = []
             page.on("pageerror", lambda error: errors.append(str(error)))
@@ -41,6 +44,7 @@ def main() -> None:
                         settings.screenshot(path=Path(SCREENSHOTS_DIR) / "appearance-settings.png")
                     schedule.click()
                     expect(page.locator(".lesson-card:visible").first).to_be_visible()
+                    page.evaluate("window.scrollTo(0, 0)")
                     page.screenshot(path=Path(SCREENSHOTS_DIR) / f"theme-{style}-{mode}.png", animations="disabled")
                     for width in (320, 360, 375, 390, 430, 768, 1024, 1440):
                         page.set_viewport_size({"width": width, "height": 844})

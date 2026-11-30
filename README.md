@@ -13,7 +13,7 @@
 
 ## Используемые технологии
 - **Backend:** Python 3.11, FastAPI `0.165.0`, Uvicorn `0.54.0`, Pydantic `2.14.4`, Pydantic Settings `2.16.3`, WebSockets `17.4`, SQLite (`.data/pary.db`).
-- **Frontend:** Next.js `16.4.3`, React `19.3.0`, TypeScript `6.0.3`, Tailwind CSS v4, `lucide-react`, WebSocket API.
+- **Frontend:** Next.js `16.4.6`, React `19.3.0`, TypeScript `6.0.3`, Tailwind CSS v4, `lucide-react`, WebSocket API.
 - **PWA и БД:** Drizzle ORM + `@libsql/client`, `web-push`, `unpdf`, `workflow`.
 - **Тестирование:** `pytest`, `httpx`, `playwright`, `tsc --noEmit`, `next build`.
 
@@ -164,4 +164,4 @@ $env:PARY_LOCAL_PRODUCTION_TEST='1'; $env:DATABASE_URL='file:.data/pary.db'; npm
 
 Для локальной проверки используется Node.js 22 или новее и Python 3.11. Существующая SQLite и облачная Turso используют одну схему миграций. При работе FastAPI в облаке задайте адреса HTTPS/WSS и два одинаковых серверных секрета на Render и Vercel. Укажите точные разрешённые Origin для Production и Preview. ConnectionManager использует память одного Uvicorn worker. Для нескольких экземпляров потребуется общая доставка событий.
 
-Запускайте Python-проверки из корня командой `backend\.venv\Scripts\python.exe -m pytest`. Для проверок React используйте `npm test`, `npm run lint`, `npm run typecheck` и `npm run build`. Playwright-сценарии `scripts/e2e_realtime.py` и `scripts/e2e_appearance.py` ожидают отдельную SQLite `.data/pary-audit-test.db` и тестовые серверы по адресам localhost:3130 и localhost:8130. Для тестовой SQLite выполните миграции и `npm run db:seed -- --date 2026-11-23`, указывая этот файл в настройках обоих серверов. Пакету Python Playwright требуется Chromium. Можно указать путь явным образом через `PARY_E2E_CHROMIUM`.
+Запускайте Python-проверки из корня командой `backend\.venv\Scripts\python.exe -m pytest`. Для проверок React используйте `npm test`, `npm run lint`, `npm run typecheck` и `npm run build`. Playwright-сценарии `scripts/e2e_realtime.py` и `scripts/e2e_appearance.py` ожидают отдельную SQLite `.data/pary-audit-test.db` и тестовые серверы по адресам localhost:3130 и localhost:8130. Для тестовой SQLite выполните миграции и `npm run db:seed -- --date 2026-11-23`, указывая этот файл в настройках обоих серверов. Установите `playwright==1.65.2` в тестовое окружение, затем выполните `python -m playwright install chromium`. Можно указать путь явным образом через `PARY_E2E_CHROMIUM`.

@@ -33,3 +33,5 @@
 - Обновлены auth-связка Next.js и FastAPI, транспорт WebSocket-билета, переподключение, состояние транзакции Hrana и проверка готовности.
 - Проверены 15 pytest, 10 Vitest и реальные сценарии Playwright. Внешний FastAPI, WSS и настоящий Turso через этот backend требуют конфигурации Render; production ещё не переключён.
 - Исходные материалы из существующей папки сдачи сохранены. Новый комплект готовится отдельно.
+- Production-сборка Next.js выполнена локально. Vercel Preview dpl_8PFfdMAoq2wqkX5WD31oskGwagXK достиг READY. Проверка облачного REST/WSS ожидает настройку Render.
+- npm audit для production-зависимостей вернул 0 high, 0 critical, 20 moderate.
